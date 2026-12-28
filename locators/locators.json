@@ -1,0 +1,37 @@
+{
+  "authentication": {
+    "loginLinkName": "Login",
+    "phoneOrEmailFieldName": "Please enter your Phone or Email",
+    "passwordFieldName": "Please enter your password",
+    "submitButtonName": "LOGIN"
+  },
+  "search": {
+    "searchInputName": "Search in Daraz",
+    "resultCountPattern": "^\\d[\\d,]* items found for .+$"
+  },
+  "product": {
+    "pricePattern": "^Rs\\.\\s?[\\d,]+(?:\\.\\d{2})?$",
+    "addToCartButtonName": "Add to Cart",
+    "selectedVariantNameSelector": ".sku-prop-content-header .sku-name",
+    "quantityInputSelector": "input[min][max]"
+  },
+  "catalog": {
+    "priceFilterHeading": "Price",
+    "minimumPricePlaceholder": "Min",
+    "maximumPricePlaceholder": "Max",
+    "brandCheckboxName": "Anker",
+    "categoryLinkName": "Over-The-Ear Headphones",
+    "sortLabel": "Sort By:",
+    "priceLowToHighLabel": "Price low to high",
+    "priceHighToLowLabel": "Price high to low"
+  },
+  "cart": {
+    "emptyMessage": "There are no items in this cart",
+    "itemRowSelector": ".cart-item-inner",
+    "itemCheckboxSelector": "label.cart-item-checkbox",
+    "quantityInputSelector": "input[min][max]",
+    "removeActionText": "Delete",
+    "removeConfirmationButtonName": "REMOVE",
+    "subtotalLabelPattern": "^Subtotal \\(\\d+ items?\\)$"
+  }
+}

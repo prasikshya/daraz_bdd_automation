@@ -1,0 +1,37 @@
+{
+  "name": "daraz-playwright-cucumber-bdd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A function-based Playwright and Cucumber BDD framework for Daraz Nepal",
+  "scripts": {
+    "test": "cucumber-js --config cucumber.cjs --tags \"not @credential-login\"",
+    "test:smoke": "cucumber-js --config cucumber.cjs --tags \"@smoke\"",
+    "test:regression": "cucumber-js --config cucumber.cjs --tags \"@regression\"",
+    "test:negative": "cucumber-js --config cucumber.cjs --tags \"@negative\"",
+    "test:login": "cucumber-js --config cucumber.cjs --tags \"@login and @credential-login\"",
+    "test:login:form": "cucumber-js --config cucumber.cjs --tags \"@login and @form\"",
+    "test:search": "cucumber-js --config cucumber.cjs --tags \"@search\"",
+    "test:product": "cucumber-js --config cucumber.cjs --tags \"@product\"",
+    "test:filter": "cucumber-js --config cucumber.cjs --tags \"@filter\"",
+    "test:sort": "cucumber-js --config cucumber.cjs --tags \"@sort\"",
+    "test:cart": "cucumber-js --config cucumber.cjs --tags \"@cart\"",
+    "test:checkout": "cucumber-js --config cucumber.cjs --tags \"@checkout\"",
+    "auth:setup": "tsx scripts/setup-auth.ts",
+    "cucumber:dry-run": "cucumber-js --config cucumber.cjs --dry-run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "18.0.10",
+    "playwright": "1.66.1"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "semver": "7.8.6"
+  }
+}
