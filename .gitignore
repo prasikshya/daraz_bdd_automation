@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .env
-.auth/daraz.json
+.env.*
+!.env.example
+.auth/*.json
 test-results/
 playwright-report/
