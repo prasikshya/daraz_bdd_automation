@@ -17,9 +17,20 @@ import { CustomWorld } from "../support/world";
 Given(
   "my cart is empty before the cart scenario",
   async function (this: CustomWorld) {
-    await openCart(this.getPage());
+    const page = this.getPage();
+    await openCart(page);
+    const loginLink = page.getByRole("link", {
+      name: locators.authentication.loginLinkName,
+      exact: true
+    });
+    if (await loginLink.isVisible()) {
+      throw new Error(
+        'The saved Daraz session is not authenticated or has expired. Run "npm run auth:setup" to sign in again.'
+      );
+    }
+
     await expect(
-      this.getPage().getByText(locators.cart.emptyMessage, { exact: true })
+      page.getByText(locators.cart.emptyMessage, { exact: true })
     ).toBeVisible();
   }
 );

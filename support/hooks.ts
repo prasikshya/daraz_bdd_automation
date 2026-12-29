@@ -17,7 +17,14 @@ BeforeAll(async function () {
 });
 
 Before(async function (this: CustomWorld, { pickle }) {
-  const authenticated = pickle.tags.some((tag) => tag.name === "@authenticated");
+  const tags = new Set(pickle.tags.map((tag) => tag.name));
+  if (tags.has("@authenticated") && tags.has("@login")) {
+    throw new Error(
+      'Login scenarios must use a fresh unauthenticated context; remove the conflicting "@authenticated" tag.'
+    );
+  }
+
+  const authenticated = tags.has("@authenticated");
   this.context = await createScenarioContext(authenticated);
   this.page = await this.context.newPage();
 });

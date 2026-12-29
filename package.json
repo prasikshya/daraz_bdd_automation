@@ -5,7 +5,7 @@
   "description": "A function-based Playwright and Cucumber BDD framework for Daraz Nepal",
   "scripts": {
     "test": "cucumber-js --config cucumber.cjs --tags \"not @credential-login\"",
-    "test:smoke": "cucumber-js --config cucumber.cjs --tags \"@smoke\"",
+    "test:smoke": "cucumber-js --config cucumber.cjs --tags \"@smoke and not @authenticated and not @credential-login\"",
     "test:regression": "cucumber-js --config cucumber.cjs --tags \"@regression\"",
     "test:negative": "cucumber-js --config cucumber.cjs --tags \"@negative\"",
     "test:login": "cucumber-js --config cucumber.cjs --tags \"@login and @credential-login\"",

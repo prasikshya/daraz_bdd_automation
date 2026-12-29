@@ -43,7 +43,7 @@ Chromium runs headed by default. Set `HEADLESS=true` in `.env` for headless runs
 
 | Command | Purpose |
 | --- | --- |
-| `npm run test:smoke` | Homepage and common-search smoke scenarios |
+| `npm run test:smoke` | Unauthenticated smoke scenarios, including the login-form check |
 | `npm run test:regression` | Scenarios tagged `@regression` |
 | `npm run test:search` | Search examples |
 | `npm run test:product` | Product details |
