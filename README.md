@@ -1,5 +1,7 @@
 # Daraz Nepal BDD Automation
 
+[![BDD CI](https://github.com/prasikshya/daraz_bdd_automation/actions/workflows/ci.yml/badge.svg)](https://github.com/prasikshya/daraz_bdd_automation/actions/workflows/ci.yml)
+
 Portfolio project for browser-based acceptance testing of [Daraz Nepal](https://www.daraz.com.np/) using Playwright, TypeScript, Cucumber.js, and Gherkin.
 
 ## Coverage
@@ -13,7 +15,7 @@ No CAPTCHA, OTP, or Google sign-in automation; no account creation, checkout, or
 
 ## Architecture
 
-Function-based page actions, centralized locators, and an isolated browser context for each Cucumber scenario.
+Function-based page actions, centralized locators, and an isolated browser context for each Cucumber scenario. Cucumber hooks create a fresh context by default; only scenarios tagged `@authenticated` load the saved Daraz session. Login scenarios use fresh contexts, and combining `@login` with `@authenticated` is rejected.
 
 ```mermaid
 flowchart LR
@@ -52,8 +54,10 @@ Chromium runs headed by default. Set `HEADLESS=true` in `.env` for headless runs
 | `npm run test:login:form` | Login form checks without submitting credentials |
 | `npm run auth:setup` | Manually sign in and save local storage state |
 
-The cart scenario requires a valid `.auth/daraz.json` and an empty cart. It removes its test item and never proceeds to checkout. Credential login requires explicitly setting `ALLOW_CREDENTIAL_LOGIN=true`; complete any Daraz verification manually.
+The cart scenario is tagged `@authenticated` and requires a valid `.auth/daraz.json` plus an empty cart. Run `npm run auth:setup` to sign in manually and save the session. Missing, invalid, or fully expired state produces an actionable setup error; if Daraz has rejected the saved session, the cart scenario reports that it needs a new sign-in. The scenario removes its test item and never proceeds to checkout.
+
+Credential login requires explicitly setting `ALLOW_CREDENTIAL_LOGIN=true`; complete any Daraz verification manually. Login-form checks do not use saved authentication state.
 
 ## CI
 
-GitHub Actions runs type-checking, a Cucumber dry run, and unauthenticated smoke tests on pushes and pull requests. It does not use credentials or saved sessions; authenticated cart and login scenarios remain local.
+GitHub Actions runs type-checking, a Cucumber dry run, and unauthenticated smoke tests on pushes and pull requests. `npm run test:smoke` selects `@smoke` scenarios while excluding `@authenticated` and `@credential-login`; the unauthenticated visitor login-form check remains included. CI does not use credentials or saved sessions.
